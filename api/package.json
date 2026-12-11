@@ -1,15 +1,19 @@
 {
-  "name": "api",
-  "scripts": {
-    "dev": "bun run --hot src/index.ts"
-  },
-  "dependencies": {
-    "@t3-oss/env-core": "^0.13.11",
-    "hono": "^5.0.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@hono/cli": "^1.0.0",
-    "@types/bun": "latest"
-  }
+	"name": "api",
+	"scripts": {
+		"dev": "bun run --hot src/index.ts",
+    "db": "bun run drizzle-kit"
+	},
+	"dependencies": {
+		"@t3-oss/env-core": "^0.13.11",
+		"zod": "^4.6.7",
+		"drizzle-orm": "^1.0.0-rc.6",
+		"hono": "^5.0.0"
+	},
+	"devDependencies": {
+		"@hono/cli": "^1.0.0",
+		"@types/bun": "latest",
+		"dotenv": "^18.0.10",
+		"drizzle-kit": "^1.0.0-rc.6"
+	}
 }
