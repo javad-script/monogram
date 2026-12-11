@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_gLovPt9TbJ
+createdAt: 2026-12-11T14:52:15.155073710
+updatedAt: 2026-12-11T14:55:24.086539250
+workspaceId: wk_CpiMRztyXV
+folderId: null
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: health
+sortPriority: 1000.0
+url: ${[ base ]}/api/health
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

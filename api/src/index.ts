@@ -1,9 +1,11 @@
-import { Hono } from 'hono'
+import { Hono } from "hono";
+import { healthRoutes } from "./modules/health/health.route";
 
-const app = new Hono()
+const app = new Hono().basePath("/api").route("/health", healthRoutes);
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+export type AppType = typeof app;
 
-export default app
+export default {
+	port: process.env.PORT,
+	fetch: app.fetch,
+};
