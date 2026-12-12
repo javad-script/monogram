@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_LmFk5wRSjJ
+createdAt: 2026-12-11T21:36:21.714240029
+updatedAt: 2026-12-11T21:36:49.615452312
+workspaceId: wk_CpiMRztyXV
+folderId: fl_ofhbUFuANH
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: POST
+name: revoke all sessions
+sortPriority: 1000.002
+url: ${[ base ]}/api/auth/revoke-sessions
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto
