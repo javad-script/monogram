@@ -1,0 +1,41 @@
+type: http_request
+model: http_request
+id: rq_bwnimBtYqP
+createdAt: 2026-12-11T20:34:53.543314952
+updatedAt: 2026-12-12T21:11:03.791305322
+workspaceId: wk_CpiMRztyXV
+folderId: fl_ofhbUFuANH
+authentication: {}
+authenticationType: null
+body:
+  text: '{ "phoneNumber": "09387287435" }'
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: eNEUKEs7M8
+method: POST
+name: send otp
+sortPriority: 1000.0
+url: ${[ base ]}/api/auth/phone-number/send-otp
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

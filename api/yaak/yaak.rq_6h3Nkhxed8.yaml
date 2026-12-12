@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_6h3Nkhxed8
+createdAt: 2026-12-11T21:33:31.271453133
+updatedAt: 2026-12-11T21:33:45.667277648
+workspaceId: wk_CpiMRztyXV
+folderId: fl_ofhbUFuANH
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: POST
+name: sign out
+sortPriority: 1000.0
+url: ${[ base ]}/api/auth/sign-out
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

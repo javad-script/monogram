@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_XcPoKb8NRT
+createdAt: 2026-12-11T21:32:30.535507358
+updatedAt: 2026-12-11T21:34:49.306086745
+workspaceId: wk_CpiMRztyXV
+folderId: fl_ofhbUFuANH
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: list sessions
+sortPriority: 1000.0
+url: ${[ base ]}/api/auth/list-sessions
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

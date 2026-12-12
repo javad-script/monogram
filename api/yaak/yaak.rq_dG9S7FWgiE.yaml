@@ -1,0 +1,44 @@
+type: http_request
+model: http_request
+id: rq_dG9S7FWgiE
+createdAt: 2026-12-11T21:34:29.501458026
+updatedAt: 2026-12-11T21:36:09.627644528
+workspaceId: wk_CpiMRztyXV
+folderId: fl_ofhbUFuANH
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "token": "${[ response.body.path(request='rq_WwzAt5njuC', behavior='smart', ttl='0', result='first', join=', ', path='$.session.token') ]}"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: 8yM94W92jS
+method: POST
+name: revoke session
+sortPriority: 1000.001
+url: ${[ base ]}/api/auth/revoke-session
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto
