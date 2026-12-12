@@ -16,5 +16,19 @@ services:
       timeout: 5s
       retries: 5
 
+  valkey:
+    image: valkey/valkey:alpine3.25
+    container_name: monogram-valkey
+    ports:
+      - "6379:6379"
+    volumes:
+      - monogram_valkeydata:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
 volumes:
   monogram_pgdata:
+  monogram_valkeydata:
