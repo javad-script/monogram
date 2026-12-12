@@ -1,7 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
-import { phoneNumber } from "better-auth/plugins";
+import { customSession, phoneNumber } from "better-auth/plugins";
 import { db } from "../db";
 import { account, session, user, verification } from "../db/schema";
 import { env } from "./env";
@@ -84,6 +84,10 @@ export const auth = betterAuth({
 					`${phoneNumber}@phone.monogram.local`,
 				getTempName: (phoneNumber) => phoneNumber,
 			},
+		}),
+		customSession(async ({ user, session }) => {
+			const { name, ...rest } = user;
+			return { user: { ...rest, firstname: name }, session };
 		}),
 	],
 	hooks: {
