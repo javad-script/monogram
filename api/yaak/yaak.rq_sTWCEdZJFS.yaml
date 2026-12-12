@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_sTWCEdZJFS
 createdAt: 2026-12-11T21:37:41.068946882
-updatedAt: 2026-12-11T21:38:05.159232376
+updatedAt: 2026-12-12T22:26:32.732067085
 workspaceId: wk_CpiMRztyXV
 folderId: fl_ofhbUFuANH
 authentication: {}
@@ -10,7 +10,8 @@ authenticationType: null
 body:
   text: |-
     {
-      "name":"javad"
+      "name":"javad",
+      "firstname":"javad"
     }
 bodyType: application/json
 description: ''
