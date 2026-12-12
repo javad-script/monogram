@@ -45,6 +45,13 @@ export const auth = betterAuth({
 	},
 	user: {
 		deleteUser: { enabled: true },
+		additionalFields: {
+			username: { type: "string", required: false, unique: true },
+			firstname: { type: "string", required: false },
+			lastname: { type: "string", required: false },
+			bio: { type: "string", required: false, defaultValue: "" },
+			birthdate: { type: "date", required: false },
+		},
 	},
 	database: drizzleAdapter(db, {
 		provider: "pg",
