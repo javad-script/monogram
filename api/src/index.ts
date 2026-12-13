@@ -1,9 +1,11 @@
 import { Hono } from "hono";
 import { env } from "./lib/env";
 import authRoute from "./modules/auth/auth.route";
+import { cacheMiddleware } from "./modules/cache/cache.middleware";
 import { healthRoute } from "./modules/health/health.route";
 
 const app = new Hono()
+	.use("*", cacheMiddleware)
 	.basePath("/api")
 	.route("/health", healthRoute)
 	.route("/auth", authRoute);

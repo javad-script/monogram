@@ -9,6 +9,7 @@
         "better-auth": "^1.7.30",
         "drizzle-orm": "^1.0.0-rc.6",
         "hono": "^5.0.0",
+        "hono-server-cache": "^0.1.0",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -185,6 +186,8 @@
 
     "hono": ["hono@5.0.1", "", {}, "sha512-siurwv4W+0FS3eK2HSrvq01HB3HPC4dQCKtjiKVArZfCFgZldKjAqjrSJwjGTFY3oDjOrholT29hcV/VzMiiWw=="],
 
+    "hono-server-cache": ["hono-server-cache@0.1.0", "", { "dependencies": { "hono": "^4.6.9" } }, "sha512-pBoeoft1kif/Ew2gN6yG3ApWjeLfx2xjXIchTEA1bFOjZWlJs66Wgx//r5KBGjccttDXIeO5485KborCuEtRSw=="],
+
     "jose": ["jose@6.3.1", "", {}, "sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg=="],
 
     "kysely": ["kysely@0.29.9", "", {}, "sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA=="],
@@ -206,5 +209,7 @@
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
 
     "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "hono-server-cache/hono": ["hono@4.13.26", "", {}, "sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ=="],
   }
 }
