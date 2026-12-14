@@ -4,7 +4,8 @@
 		"dev": "bun run --hot src/index.ts",
 		"start": "bun run src/index.ts",
 		"db": "bun run drizzle-kit",
-		"typecheck": "tsc --noEmit --skipLibCheck"
+		"typecheck": "tsc --noEmit --skipLibCheck",
+		"test": "bun test"
 	},
 	"dependencies": {
 		"@t3-oss/env-core": "^0.13.11",
