@@ -14,7 +14,6 @@ return value
 
 const prefixed = (key: string) => `${KEY_PREFIX}${key}`;
 
-/** Better Auth secondary storage backed by the shared Bun Valkey client. */
 export const valkeySecondaryStorage: SecondaryStorage = {
 	get: (key) => valkey.get(prefixed(key)),
 

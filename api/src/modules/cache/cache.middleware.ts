@@ -6,11 +6,8 @@ const KEY_PREFIX = "monogram:cache:";
 const TTL_SECONDS = 60;
 
 /**
- * Server-side response cache backed by Valkey.
- *
- * Auth endpoints are excluded: Better Auth responses carry cookies/session data
- * and must never be served from a path-only cache. The caller's credential is
- * hashed into the key so two users cannot share a cached response.
+ * Cache GET responses by path and caller credential. Auth routes are excluded
+ * because their bodies carry cookies and session data.
  */
 const cache = serverCache({
 	matcher: (c) => {
@@ -47,10 +44,8 @@ const cache = serverCache({
 });
 
 /**
- * hono-server-cache targets Hono 4. It assigns to `c.json` to capture the
- * response body, but Hono 5 defines `c.json` as a getter-only prototype
- * property. Make it an own, writable property before handing off the context;
- * the rest of the context API is runtime-compatible.
+ * hono-server-cache assigns to c.json to capture bodies, but Hono 5 defines it as
+ * getter-only. Make it a writable own property; the rest of the context is compatible.
  */
 export const cacheMiddleware: MiddlewareHandler = async (c, next) => {
 	Object.defineProperty(c, "json", {

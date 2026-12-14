@@ -12,7 +12,6 @@ const iranianPhoneNumber = /^09\d{9}$/;
 const devOtpCodes = new Map<string, string>();
 
 async function deliverOtp(phoneNumber: string, code: string): Promise<void> {
-	// Local development: keep the code in memory and return it from the after hook.
 	if (isDevelopment) {
 		devOtpCodes.set(phoneNumber, code);
 		return;
@@ -67,7 +66,7 @@ export const auth = betterAuth({
 		updateAge: 60 * 60 * 24,
 		storeSessionInDatabase: false,
 	},
-	// Keep OTP verification records in PostgreSQL as before.
+	// OTP verification stays in PostgreSQL.
 	verification: {
 		storeInDatabase: true,
 	},
@@ -90,8 +89,7 @@ export const auth = betterAuth({
 			phoneNumberValidator: (phoneNumber) =>
 				iranianPhoneNumber.test(phoneNumber),
 			signUpOnVerification: {
-				// Emails are still unique/not null in the user table, so phone-only
-				// users need a deterministic, unique placeholder email.
+				// Phone-only users need a placeholder email because the column is unique and not null.
 				getTempEmail: (phoneNumber) =>
 					`${phoneNumber}@phone.monogram.local`,
 				getTempName: (phoneNumber) => phoneNumber,
