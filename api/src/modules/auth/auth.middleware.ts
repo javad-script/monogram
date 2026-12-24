@@ -1,5 +1,5 @@
 import { defineMiddleware } from "hono/handler";
-import { auth } from "../../lib/auth";
+import { auth } from "../../lib/auth.config";
 
 type Session = typeof auth.$Infer.Session;
 

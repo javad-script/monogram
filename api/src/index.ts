@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { env } from "./lib/env";
+import { env } from "./lib/env.config";
 import authRoute from "./modules/auth/auth.route";
 import { cacheMiddleware } from "./modules/cache/cache.middleware";
 import { healthRoute } from "./modules/health/health.route";
@@ -20,7 +20,9 @@ app.onError((error, c) => {
 			error: {
 				code: "INTERNAL_SERVER_ERROR",
 				message:
-					env.NODE_ENV === "production" ? "Internal server error" : error.message,
+					env.NODE_ENV === "production"
+						? "Internal server error"
+						: error.message,
 			},
 		},
 		500,

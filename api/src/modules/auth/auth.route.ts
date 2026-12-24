@@ -1,6 +1,6 @@
 import { Hono } from "hono";
+import { auth } from "../../lib/auth.config";
 import { wrapAuthResponse } from "../../lib/auth-response";
-import { auth } from "../../lib/auth";
 
 const authRoute = new Hono();
 

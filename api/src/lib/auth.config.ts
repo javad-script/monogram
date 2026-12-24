@@ -2,10 +2,10 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { customSession, phoneNumber } from "better-auth/plugins";
-import { db } from "../db";
+import { db } from "../db/db.client";
 import { account, user, verification } from "../db/schema";
-import { env } from "./env";
-import { valkeySecondaryStorage } from "./valkey-secondary-storage";
+import { env } from "./env.config";
+import { valkeySecondaryStorage } from "./valkey-secondary-storage.client";
 
 const isDevelopment = env.NODE_ENV === "development";
 const iranianPhoneNumber = /^09\d{9}$/;
@@ -90,8 +90,7 @@ export const auth = betterAuth({
 				iranianPhoneNumber.test(phoneNumber),
 			signUpOnVerification: {
 				// Phone-only users need a placeholder email because the column is unique and not null.
-				getTempEmail: (phoneNumber) =>
-					`${phoneNumber}@phone.monogram.local`,
+				getTempEmail: (phoneNumber) => `${phoneNumber}@phone.monogram.local`,
 				getTempName: (phoneNumber) => phoneNumber,
 			},
 		}),
@@ -107,9 +106,7 @@ export const auth = betterAuth({
 
 			const body = ctx.body;
 			const phoneNumber =
-				body && typeof body.phoneNumber === "string"
-					? body.phoneNumber
-					: null;
+				body && typeof body.phoneNumber === "string" ? body.phoneNumber : null;
 			if (!phoneNumber) return;
 
 			const code = devOtpCodes.get(phoneNumber);

@@ -1,5 +1,5 @@
 import type { SecondaryStorage } from "better-auth";
-import { valkey } from "./valkey";
+import { valkey } from "./valkey.client";
 
 const KEY_PREFIX = "monogram:auth:";
 

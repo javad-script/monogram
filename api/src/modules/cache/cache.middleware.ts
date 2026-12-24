@@ -1,6 +1,6 @@
 import type { MiddlewareHandler } from "hono";
 import { serverCache } from "hono-server-cache";
-import { valkey } from "../../lib/valkey";
+import { valkey } from "../../lib/valkey.client";
 
 const KEY_PREFIX = "monogram:cache:";
 const TTL_SECONDS = 60;
