@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_x8jHq2mRpY
+createdAt: 2026-12-24T18:20:00
+updatedAt: 2026-12-24T15:53:47.129887172
+workspaceId: wk_CpiMRztyXV
+folderId: fl_u9k2Rm4vTx
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: get user by id
+sortPriority: 1000.003
+url: ${[ base ]}/api/users/${[ response.body.path(request='rq_WwzAt5njuC', behavior='smart', ttl='0', result='first', join=', ', path='$.data.user.id') ]}
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto
