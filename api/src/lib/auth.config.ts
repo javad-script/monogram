@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { customSession, phoneNumber } from "better-auth/plugins";
 import { db } from "../db/db.client";
-import { account, user, verification } from "../db/schema";
+import * as schema from "../db/schema";
 import { env } from "./env.config";
 import { valkeySecondaryStorage } from "./valkey-secondary-storage.client";
 
@@ -57,18 +57,19 @@ export const auth = betterAuth({
 	},
 	database: drizzleAdapter(db, {
 		provider: "pg",
-		schema: { user, account, verification },
+		schema,
 	}),
-	// Sessions live only in Valkey; users and other permanent data stay in PostgreSQL.
+	// Sessions and verification codes live only in Valkey (Redis) with TTL;
+	// users and other permanent data stay in PostgreSQL.
 	secondaryStorage: valkeySecondaryStorage,
 	session: {
 		expiresIn: 60 * 60 * 24 * 30,
 		updateAge: 60 * 60 * 24,
 		storeSessionInDatabase: false,
 	},
-	// OTP verification stays in PostgreSQL.
+	// OTP verification codes live in Valkey secondary storage (not PostgreSQL).
 	verification: {
-		storeInDatabase: true,
+		storeInDatabase: false,
 	},
 	rateLimit: {
 		enabled: true,
