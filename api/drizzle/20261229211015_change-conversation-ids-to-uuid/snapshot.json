@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "6f7bec9c-18ed-40bb-afd3-1c2d1801e6ad",
+  "id": "fbdd0c67-fafa-4288-b205-b41ae5543449",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -369,11 +369,11 @@
       "table": "user"
     },
     {
-      "type": "text",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": null,
+      "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -434,11 +434,11 @@
       "table": "conversation"
     },
     {
-      "type": "text",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": null,
+      "default": "gen_random_uuid()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -447,7 +447,7 @@
       "table": "conversation_participant"
     },
     {
-      "type": "text",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,

@@ -1,10 +1,17 @@
-import { index, pgTable, text, timestamp, unique } from "drizzle-orm/pg-core";
+import {
+	index,
+	pgTable,
+	text,
+	timestamp,
+	unique,
+	uuid,
+} from "drizzle-orm/pg-core";
 import { user } from "./auth.schema";
 
 export const conversation = pgTable(
 	"conversation",
 	{
-		id: text("id").primaryKey(),
+		id: uuid("id").primaryKey().defaultRandom(),
 		participant1Id: text("participant1_id")
 			.notNull()
 			.references(() => user.id, { onDelete: "cascade" }),
@@ -32,8 +39,8 @@ export const conversation = pgTable(
 export const conversationParticipant = pgTable(
 	"conversation_participant",
 	{
-		id: text("id").primaryKey(),
-		conversationId: text("conversation_id")
+		id: uuid("id").primaryKey().defaultRandom(),
+		conversationId: uuid("conversation_id")
 			.notNull()
 			.references(() => conversation.id, { onDelete: "cascade" }),
 		userId: text("user_id")

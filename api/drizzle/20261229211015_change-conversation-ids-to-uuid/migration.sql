@@ -31,7 +31,7 @@ CREATE TABLE "user" (
 );
 --> statement-breakpoint
 CREATE TABLE "conversation" (
-	"id" text PRIMARY KEY,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 	"participant1_id" text NOT NULL,
 	"participant2_id" text NOT NULL,
 	"created_at" timestamp DEFAULT now() NOT NULL,
@@ -40,8 +40,8 @@ CREATE TABLE "conversation" (
 );
 --> statement-breakpoint
 CREATE TABLE "conversation_participant" (
-	"id" text PRIMARY KEY,
-	"conversation_id" text NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+	"conversation_id" uuid NOT NULL,
 	"user_id" text NOT NULL,
 	"deleted_at" timestamp,
 	"created_at" timestamp DEFAULT now() NOT NULL,
