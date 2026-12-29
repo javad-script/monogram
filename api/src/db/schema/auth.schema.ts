@@ -1,4 +1,3 @@
-import { defineRelationsPart } from "drizzle-orm";
 import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
@@ -45,20 +44,4 @@ export const account = pgTable(
 	(table) => [index("account_userId_idx").on(table.userId)],
 );
 
-export const authRelations = defineRelationsPart(
-	{ user, account },
-	(r) => ({
-		user: {
-			accounts: r.many.account({
-				from: r.user.id,
-				to: r.account.userId,
-			}),
-		},
-		account: {
-			user: r.one.user({
-				from: r.account.userId,
-				to: r.user.id,
-			}),
-		},
-	}),
-);
+
