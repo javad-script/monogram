@@ -1,19 +1,23 @@
-import { and, desc, eq, inArray, isNull, ne } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, ne, or } from "drizzle-orm";
 import { db } from "../../db/db.client";
-import { conversation, conversationParticipant, user } from "../../db/schema";
+import {
+  conversationParticipantsTable,
+  conversationsTable,
+  usersTable,
+} from "../../db/schema";
 
 export type ConversationWithOtherUser = {
-	id: string;
-	participant1Id: string;
-	participant2Id: string;
-	createdAt: Date;
-	updatedAt: Date;
-	otherUser: {
-		id: string;
-		firstname: string;
-		lastname: string | null;
-		image: string | null;
-	} | null;
+  id: string;
+  participant1Id: string;
+  participant2Id: string;
+  createdAt: Date;
+  updatedAt: Date;
+  otherUser: {
+    id: string;
+    firstname: string;
+    lastname: string | null;
+    image: string | null;
+  } | null;
 };
 
 /**
@@ -22,81 +26,145 @@ export type ConversationWithOtherUser = {
  * soft-deleted the conversation from their own list. Ordered by most recent.
  */
 export async function listConversations(
-	userId: string,
+  userId: string
 ): Promise<ConversationWithOtherUser[]> {
-	// 1. Find conversations where the current user is a participant and hasn't soft-deleted.
-	const myParticipations = await db
-		.select({ conversationId: conversationParticipant.conversationId })
-		.from(conversationParticipant)
-		.where(
-			and(
-				eq(conversationParticipant.userId, userId),
-				isNull(conversationParticipant.deletedAt),
-			),
-		);
+  // 1. Find conversations where the current user is a participant and hasn't soft-deleted.
+  const myParticipations = await db
+    .select({ conversationId: conversationParticipantsTable.conversationId })
+    .from(conversationParticipantsTable)
+    .where(
+      and(
+        eq(conversationParticipantsTable.userId, userId),
+        isNull(conversationParticipantsTable.deletedAt)
+      )
+    );
 
-	if (myParticipations.length === 0) return [];
+  if (myParticipations.length === 0) {
+    return [];
+  }
 
-	const conversationIds = myParticipations.map((p) => p.conversationId);
+  const conversationIds = myParticipations.map((p) => p.conversationId);
 
-	// 2. Get conversation details.
-	const conversations = await db
-		.select({
-			id: conversation.id,
-			participant1Id: conversation.participant1Id,
-			participant2Id: conversation.participant2Id,
-			createdAt: conversation.createdAt,
-			updatedAt: conversation.updatedAt,
-		})
-		.from(conversation)
-		.where(inArray(conversation.id, conversationIds))
-		.orderBy(desc(conversation.updatedAt));
+  // 2. Get conversation details.
+  const conversations = await db
+    .select({
+      id: conversationsTable.id,
+      participant1Id: conversationsTable.participant1Id,
+      participant2Id: conversationsTable.participant2Id,
+      createdAt: conversationsTable.createdAt,
+      updatedAt: conversationsTable.updatedAt,
+    })
+    .from(conversationsTable)
+    .where(inArray(conversationsTable.id, conversationIds))
+    .orderBy(desc(conversationsTable.updatedAt));
 
-	// 3. Get other participants (the ones that aren't the current user).
-	const otherParticipants = await db
-		.select({
-			conversationId: conversationParticipant.conversationId,
-			userId: conversationParticipant.userId,
-			firstname: user.firstname,
-			lastname: user.lastname,
-			image: user.image,
-		})
-		.from(conversationParticipant)
-		.innerJoin(user, eq(user.id, conversationParticipant.userId))
-		.where(
-			and(
-				inArray(conversationParticipant.conversationId, conversationIds),
-				ne(conversationParticipant.userId, userId),
-			),
-		);
+  // 3. Get other participants (the ones that aren't the current user).
+  const otherParticipants = await db
+    .select({
+      conversationId: conversationParticipantsTable.conversationId,
+      userId: conversationParticipantsTable.userId,
+      firstname: usersTable.firstname,
+      lastname: usersTable.lastname,
+      image: usersTable.image,
+    })
+    .from(conversationParticipantsTable)
+    .innerJoin(
+      usersTable,
+      eq(usersTable.id, conversationParticipantsTable.userId)
+    )
+    .where(
+      and(
+        inArray(conversationParticipantsTable.conversationId, conversationIds),
+        ne(conversationParticipantsTable.userId, userId)
+      )
+    );
 
-	// 4. Map other participants by conversation ID.
-	const otherByConversation = new Map<
-		string,
-		(typeof otherParticipants)[number]
-	>();
-	for (const p of otherParticipants) {
-		otherByConversation.set(p.conversationId, p);
-	}
+  // 4. Map other participants by conversation ID.
+  const otherByConversation = new Map<
+    string,
+    (typeof otherParticipants)[number]
+  >();
+  for (const p of otherParticipants) {
+    otherByConversation.set(p.conversationId, p);
+  }
 
-	return conversations.map((c) => {
-		const other = otherByConversation.get(c.id);
-		return {
-			id: c.id,
-			participant1Id: c.participant1Id,
-			participant2Id: c.participant2Id,
-			createdAt: c.createdAt,
-			updatedAt: c.updatedAt,
-			otherUser: other
-				? {
-						id: other.userId,
-						firstname: other.firstname,
-						lastname: other.lastname,
-						image: other.image,
-					}
-				: null,
-		};
-	});
+  return conversations.map((c) => {
+    const other = otherByConversation.get(c.id);
+    return {
+      id: c.id,
+      participant1Id: c.participant1Id,
+      participant2Id: c.participant2Id,
+      createdAt: c.createdAt,
+      updatedAt: c.updatedAt,
+      otherUser: other
+        ? {
+            id: other.userId,
+            firstname: other.firstname,
+            lastname: other.lastname,
+            image: other.image,
+          }
+        : null,
+    };
+  });
+}
+
+/**
+ * Get a single conversation by ID. Only returns the conversation when the
+ * given user is an active participant (not soft-deleted).
+ */
+export async function getConversation(
+  conversationId: string,
+  userId: string
+): Promise<ConversationWithOtherUser | null> {
+  const [conversation] = await db
+    .select({
+      id: conversationsTable.id,
+      participant1Id: conversationsTable.participant1Id,
+      participant2Id: conversationsTable.participant2Id,
+      createdAt: conversationsTable.createdAt,
+      updatedAt: conversationsTable.updatedAt,
+    })
+    .from(conversationsTable)
+    .where(
+      and(
+        eq(conversationsTable.id, conversationId),
+        or(
+          eq(conversationsTable.participant1Id, userId),
+          eq(conversationsTable.participant2Id, userId)
+        )
+      )
+    )
+    .limit(1);
+
+  if (!conversation) {
+    return null;
+  }
+
+  // Determine the other participant.
+  const otherUserId =
+    conversation.participant1Id === userId
+      ? conversation.participant2Id
+      : conversation.participant1Id;
+
+  const [other] = await db
+    .select({
+      id: usersTable.id,
+      firstname: usersTable.firstname,
+      lastname: usersTable.lastname,
+      image: usersTable.image,
+    })
+    .from(usersTable)
+    .where(eq(usersTable.id, otherUserId))
+    .limit(1);
+
+  return {
+    id: conversation.id,
+    participant1Id: conversation.participant1Id,
+    participant2Id: conversation.participant2Id,
+    createdAt: conversation.createdAt,
+    updatedAt: conversation.updatedAt,
+    otherUser: other ?? null,
+  };
 }
 
 /**
@@ -104,20 +172,20 @@ export async function listConversations(
  * Sets conversation_participant.deletedAt = now. Does not affect the other participant.
  */
 export async function softDeleteConversation(
-	conversationId: string,
-	userId: string,
+  conversationId: string,
+  userId: string
 ): Promise<{ id: string } | null> {
-	const [result] = await db
-		.update(conversationParticipant)
-		.set({ deletedAt: new Date() })
-		.where(
-			and(
-				eq(conversationParticipant.conversationId, conversationId),
-				eq(conversationParticipant.userId, userId),
-				isNull(conversationParticipant.deletedAt),
-			),
-		)
-		.returning({ id: conversationParticipant.id });
+  const [result] = await db
+    .update(conversationParticipantsTable)
+    .set({ deletedAt: new Date() })
+    .where(
+      and(
+        eq(conversationParticipantsTable.conversationId, conversationId),
+        eq(conversationParticipantsTable.userId, userId),
+        isNull(conversationParticipantsTable.deletedAt)
+      )
+    )
+    .returning({ id: conversationParticipantsTable.id });
 
-	return result ?? null;
+  return result ?? null;
 }

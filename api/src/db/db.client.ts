@@ -1,5 +1,5 @@
 import { drizzle } from "drizzle-orm/bun-sql";
 import { env } from "../lib/env.config";
-import { authRelations } from "./schema";
+import { schemaRelations } from "./schema";
 
-export const db = drizzle(env.DATABASE_URL, { relations: authRelations });
+export const db = drizzle(env.DATABASE_URL, { relations: schemaRelations });
