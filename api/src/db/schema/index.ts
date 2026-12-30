@@ -2,9 +2,11 @@ import { defineRelationsPart } from "drizzle-orm";
 
 import { account, user } from "./auth.schema";
 import { conversation, conversationParticipant } from "./conversation.schema";
+import { message } from "./message.schema";
 
 export * from "./auth.schema";
 export * from "./conversation.schema";
+export * from "./message.schema";
 
 export const authRelations = defineRelationsPart(
 	{
@@ -12,6 +14,7 @@ export const authRelations = defineRelationsPart(
 		account,
 		conversation,
 		conversationParticipant,
+		message,
 	},
 	(r) => ({
 		user: {
@@ -22,6 +25,10 @@ export const authRelations = defineRelationsPart(
 			conversationParticipants: r.many.conversationParticipant({
 				from: r.user.id,
 				to: r.conversationParticipant.userId,
+			}),
+			messages: r.many.message({
+				from: r.user.id,
+				to: r.message.senderId,
 			}),
 		},
 		account: {
@@ -43,6 +50,10 @@ export const authRelations = defineRelationsPart(
 				from: r.conversation.id,
 				to: r.conversationParticipant.conversationId,
 			}),
+			messages: r.many.message({
+				from: r.conversation.id,
+				to: r.message.conversationId,
+			}),
 		},
 		conversationParticipant: {
 			conversation: r.one.conversation({
@@ -51,6 +62,16 @@ export const authRelations = defineRelationsPart(
 			}),
 			user: r.one.user({
 				from: r.conversationParticipant.userId,
+				to: r.user.id,
+			}),
+		},
+		message: {
+			conversation: r.one.conversation({
+				from: r.message.conversationId,
+				to: r.conversation.id,
+			}),
+			sender: r.one.user({
+				from: r.message.senderId,
 				to: r.user.id,
 			}),
 		},
