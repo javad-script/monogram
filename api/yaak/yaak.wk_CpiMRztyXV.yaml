@@ -5,7 +5,7 @@ createdAt: 2026-12-11T14:01:20.373960145
 updatedAt: 2026-12-11T14:08:04.171760711
 authentication: {}
 authenticationType: null
-description: ''
+description: ""
 headers: []
 name: monogram
 encryptionKeyChallenge: null

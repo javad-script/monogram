@@ -1,0 +1,45 @@
+type: http_request
+model: http_request
+id: rq_t7wNc3xHsB
+createdAt: 2026-12-24T18:20:00
+updatedAt: 2026-12-24T17:12:11.105191944
+workspaceId: wk_CpiMRztyXV
+folderId: fl_u9k2Rm4vTx
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "firstname": "javad2",
+      "bio": "hello"
+    }
+bodyType: application/json
+description: ""
+headers:
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: hT6bVn2QpL
+method: PATCH
+name: update my profile
+sortPriority: 1000.001
+url: ${[ base ]}/api/users/me
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

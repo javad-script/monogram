@@ -10,12 +10,12 @@ authenticationType: null
 body:
   text: "{ \n  \"phoneNumber\": \"${[ request.body.path(result='first', join=', ', requestId='rq_bwnimBtYqP', path='$.phoneNumber') ]}\",\n  \"code\": \"${[ response.body.path(request='rq_bwnimBtYqP', behavior='smart', ttl='0', result='first', join=', ', path='$.data.code') ]}\"\n}"
 bodyType: application/json
-description: ''
+description: ""
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: yQiNzaAbfx
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: yQiNzaAbfx
 method: POST
 name: verify
 sortPriority: 1000.0

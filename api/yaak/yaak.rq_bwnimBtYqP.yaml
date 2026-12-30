@@ -2,20 +2,20 @@ type: http_request
 model: http_request
 id: rq_bwnimBtYqP
 createdAt: 2026-12-11T20:34:53.543314952
-updatedAt: 2026-12-12T21:11:03.791305322
+updatedAt: 2026-12-24T15:51:18.316499611
 workspaceId: wk_CpiMRztyXV
 folderId: fl_ofhbUFuANH
 authentication: {}
 authenticationType: null
 body:
-  text: '{ "phoneNumber": "09387287435" }'
+  text: '{ "phoneNumber": "09387287430" }'
 bodyType: application/json
-description: ''
+description: ""
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: eNEUKEs7M8
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: eNEUKEs7M8
 method: POST
 name: send otp
 sortPriority: 1000.0

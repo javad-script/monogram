@@ -1,14 +1,11 @@
-import dotenv from "dotenv";
 import { defineConfig } from "drizzle-kit";
-
-dotenv.config({ path: ".env.local" });
-dotenv.config();
+import { env } from "./src/lib/env.config";
 
 export default defineConfig({
-	out: "./drizzle",
-	schema: "./src/db/schema/index.ts",
-	dialect: "postgresql",
-	dbCredentials: {
-		url: process.env.DATABASE_URL!,
-	},
+  out: "./drizzle",
+  schema: "./src/db/schema/index.ts",
+  dialect: "postgresql",
+  dbCredentials: {
+    url: env.DATABASE_URL,
+  },
 });
