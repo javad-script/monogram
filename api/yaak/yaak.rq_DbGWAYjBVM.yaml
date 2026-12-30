@@ -1,0 +1,44 @@
+type: http_request
+model: http_request
+id: rq_DbGWAYjBVM
+createdAt: 2026-12-30T17:46:53.777184073
+updatedAt: 2026-12-30T17:49:31.199792723
+workspaceId: wk_CpiMRztyXV
+folderId: fl_RiJPrjpVMk
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: messages
+sortPriority: 1000.001
+url: ${[ base ]}/api/conversations/:conversationId/messages
+urlParameters:
+- enabled: true
+  name: :conversationId
+  value: ${[ response.body.path(request='rq_NXsd7yPbvv', behavior='smart', ttl='0', result='first', join=', ', path='$.data[0].id') ]}
+  id: path-placeholder:0
+- enabled: true
+  name: ''
+  value: ''
+  id: TpG3s5nq3U
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

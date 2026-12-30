@@ -4,9 +4,10 @@ import { failure } from "./lib/api-response";
 import { env } from "./lib/env.config";
 import authRoute from "./modules/auth/auth.route";
 import { cacheMiddleware } from "./modules/cache/cache.middleware";
-import { healthRoute } from "./modules/health/health.route";
-import usersRoute from "./modules/users/users.route";
 import conversationsRoute from "./modules/conversations/conversations.route";
+import { healthRoute } from "./modules/health/health.route";
+import messagesRoute from "./modules/messages/messages.route";
+import usersRoute from "./modules/users/users.route";
 
 const app = new Hono()
 	.use("*", cacheMiddleware)
@@ -14,7 +15,8 @@ const app = new Hono()
 	.route("/health", healthRoute)
 	.route("/auth", authRoute)
 	.route("/users", usersRoute)
-	.route("/conversations", conversationsRoute);
+	.route("/conversations", conversationsRoute)
+	.route("/conversations", messagesRoute);
 
 app.onError((error, c) => {
 	if (error instanceof HTTPException && error.status === 400) {

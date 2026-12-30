@@ -2,7 +2,7 @@ type: folder
 model: folder
 id: fl_ofhbUFuANH
 createdAt: 2026-12-11T20:34:49.011478236
-updatedAt: 2026-12-11T22:29:49.234102915
+updatedAt: 2026-12-30T18:13:46.751997662
 workspaceId: wk_CpiMRztyXV
 folderId: null
 authentication: {}
@@ -10,7 +10,7 @@ authenticationType: null
 description: ''
 headers: []
 name: auth
-sortPriority: 0.0
+sortPriority: 1000.0
 settingSendCookies:
   enabled: false
   value: true

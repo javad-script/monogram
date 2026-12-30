@@ -2,7 +2,7 @@ type: folder
 model: folder
 id: fl_RiJPrjpVMk
 createdAt: 2026-12-29T21:54:54.276452026
-updatedAt: 2026-12-29T21:54:54.276452638
+updatedAt: 2026-12-30T18:13:46.751250227
 workspaceId: wk_CpiMRztyXV
 folderId: null
 authentication: {}
@@ -10,7 +10,7 @@ authenticationType: null
 description: ''
 headers: []
 name: conversations
-sortPriority: -1798581294274.0
+sortPriority: 0.0
 settingSendCookies:
   enabled: false
   value: true
