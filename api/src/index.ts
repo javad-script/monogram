@@ -10,33 +10,33 @@ import messagesRoute from "./modules/messages/messages.route";
 import usersRoute from "./modules/users/users.route";
 
 const app = new Hono()
-	.use("*", cacheMiddleware)
-	.basePath("/api")
-	.route("/health", healthRoute)
-	.route("/auth", authRoute)
-	.route("/users", usersRoute)
-	.route("/conversations", conversationsRoute)
-	.route("/conversations", messagesRoute);
+  .use("*", cacheMiddleware)
+  .basePath("/api")
+  .route("/health", healthRoute)
+  .route("/auth", authRoute)
+  .route("/users", usersRoute)
+  .route("/conversations", conversationsRoute)
+  .route("/conversations", messagesRoute);
 
 app.onError((error, c) => {
-	if (error instanceof HTTPException && error.status === 400) {
-		return c.json(failure("VALIDATION_ERROR", error.message), 400);
-	}
+  if (error instanceof HTTPException && error.status === 400) {
+    return c.json(failure("VALIDATION_ERROR", error.message), 400);
+  }
 
-	console.error(error);
+  console.error(error);
 
-	return c.json(
-		failure(
-			"INTERNAL_SERVER_ERROR",
-			env.NODE_ENV === "production" ? "Internal server error" : error.message,
-		),
-		500,
-	);
+  return c.json(
+    failure(
+      "INTERNAL_SERVER_ERROR",
+      env.NODE_ENV === "production" ? "Internal server error" : error.message
+    ),
+    500
+  );
 });
 
 export type AppType = typeof app;
 
 export default {
-	port: env.PORT,
-	fetch: app.fetch,
+  port: env.PORT,
+  fetch: app.fetch,
 };
