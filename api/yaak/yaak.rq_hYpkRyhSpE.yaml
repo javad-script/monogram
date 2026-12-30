@@ -9,21 +9,21 @@ authentication: {}
 authenticationType: null
 body: {}
 bodyType: null
-description: ''
+description: ""
 headers: []
 method: DELETE
 name: conversation
 sortPriority: 1000.001
 url: ${[ base ]}/api/conversations/:conversationId
 urlParameters:
-- enabled: true
-  name: :conversationId
-  value: 2bed34b0-4ebc-47dc-ba2f-aa38a4f10bc7
-  id: path-placeholder:0
-- enabled: true
-  name: ''
-  value: ''
-  id: fUS0SaM0cq
+  - enabled: true
+    name: :conversationId
+    value: 2bed34b0-4ebc-47dc-ba2f-aa38a4f10bc7
+    id: path-placeholder:0
+  - enabled: true
+    name: ""
+    value: ""
+    id: fUS0SaM0cq
 settingSendCookies:
   enabled: false
   value: true

@@ -14,12 +14,12 @@ body:
       "bio": "hello"
     }
 bodyType: application/json
-description: ''
+description: ""
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: hT6bVn2QpL
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: hT6bVn2QpL
 method: PATCH
 name: update my profile
 sortPriority: 1000.001

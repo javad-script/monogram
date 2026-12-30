@@ -1,0 +1,5 @@
+pre-commit:
+  jobs:
+    - run: bunx ultracite fix {staged_files}
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,json5,geojson,webmanifest,code-workspace,css,scss,less,pcss,postcss,vue,svelte,astro,html,htm,hbs,handlebars,md,mdx,markdown,yaml,yml,toml,graphql,graphqls,gql}"
+      stage_fixed: true

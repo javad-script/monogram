@@ -7,12 +7,12 @@ workspaceId: wk_CpiMRztyXV
 folderId: null
 authentication: {}
 authenticationType: null
-description: ''
+description: ""
 headers: []
-message: ''
+message: ""
 name: ws
 sortPriority: 4000.0
-url: ''
+url: ""
 urlParameters: []
 settingSendCookies:
   enabled: false

@@ -13,12 +13,12 @@ body:
       "token": "${[ response.body.path(request='rq_WwzAt5njuC', behavior='smart', ttl='0', result='first', join=', ', path='$.session.token') ]}"
     }
 bodyType: application/json
-description: ''
+description: ""
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: 8yM94W92jS
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: 8yM94W92jS
 method: POST
 name: revoke session
 sortPriority: 1000.001

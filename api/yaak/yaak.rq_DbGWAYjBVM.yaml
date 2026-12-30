@@ -9,21 +9,21 @@ authentication: {}
 authenticationType: null
 body: {}
 bodyType: null
-description: ''
+description: ""
 headers: []
 method: GET
 name: messages
 sortPriority: 1000.001
 url: ${[ base ]}/api/conversations/:conversationId/messages
 urlParameters:
-- enabled: true
-  name: :conversationId
-  value: ${[ response.body.path(request='rq_NXsd7yPbvv', behavior='smart', ttl='0', result='first', join=', ', path='$.data[0].id') ]}
-  id: path-placeholder:0
-- enabled: true
-  name: ''
-  value: ''
-  id: TpG3s5nq3U
+  - enabled: true
+    name: :conversationId
+    value: ${[ response.body.path(request='rq_NXsd7yPbvv', behavior='smart', ttl='0', result='first', join=', ', path='$.data[0].id') ]}
+    id: path-placeholder:0
+  - enabled: true
+    name: ""
+    value: ""
+    id: TpG3s5nq3U
 settingSendCookies:
   enabled: false
   value: true

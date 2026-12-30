@@ -1,7 +1,7 @@
 {
-	"compilerOptions": {
-		"skipLibCheck": true,
-		"strict": true,
-		"types": ["bun"]
-	}
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "strict": true,
+    "types": ["bun"]
+  }
 }
