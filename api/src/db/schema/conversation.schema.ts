@@ -9,7 +9,7 @@ import {
 import { usersTable } from "./auth.schema";
 
 export const conversationsTable = pgTable(
-  "conversations",
+  "conversation",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     participant1Id: text("participant1_id")
@@ -40,7 +40,7 @@ export type Conversation = typeof conversationsTable.$inferSelect;
 export type NewConversation = typeof conversationsTable.$inferInsert;
 
 export const conversationParticipantsTable = pgTable(
-  "conversation_participants",
+  "conversation_participant",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     conversationId: uuid("conversation_id")

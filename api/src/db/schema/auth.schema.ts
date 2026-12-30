@@ -1,6 +1,6 @@
 import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
-export const usersTable = pgTable("users", {
+export const usersTable = pgTable("user", {
   id: text("id").primaryKey(),
   username: text("username").unique(),
   firstname: text("firstname").notNull(),
@@ -23,7 +23,7 @@ export type User = typeof usersTable.$inferSelect;
 export type NewUser = typeof usersTable.$inferInsert;
 
 export const accountsTable = pgTable(
-  "accounts",
+  "account",
   {
     id: text("id").primaryKey(),
     accountId: text("account_id").notNull(),

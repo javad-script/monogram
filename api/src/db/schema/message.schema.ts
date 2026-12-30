@@ -10,7 +10,7 @@ import { usersTable } from "./auth.schema";
 import { conversationsTable } from "./conversation.schema";
 
 export const messagesTable = pgTable(
-  "messages",
+  "message",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     conversationId: uuid("conversation_id")

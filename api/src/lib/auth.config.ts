@@ -57,7 +57,13 @@ export const auth = betterAuth({
   },
   database: drizzleAdapter(db, {
     provider: "pg",
-    schema,
+    // Better Auth resolves models by key ("user", "account"), while our
+    // Drizzle exports follow the project's *Table naming convention.
+    schema: {
+      ...schema,
+      user: schema.usersTable,
+      account: schema.accountsTable,
+    },
   }),
   // Sessions and verification codes live only in Valkey (Redis) with TTL;
   // users and other permanent data stay in PostgreSQL.
