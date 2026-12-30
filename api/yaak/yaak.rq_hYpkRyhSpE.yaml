@@ -1,0 +1,44 @@
+type: http_request
+model: http_request
+id: rq_hYpkRyhSpE
+createdAt: 2026-12-29T21:58:34.325282655
+updatedAt: 2026-12-29T21:59:30.553196287
+workspaceId: wk_CpiMRztyXV
+folderId: fl_RiJPrjpVMk
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: DELETE
+name: conversation
+sortPriority: 1000.001
+url: ${[ base ]}/api/conversations/:conversationId
+urlParameters:
+- enabled: true
+  name: :conversationId
+  value: 2bed34b0-4ebc-47dc-ba2f-aa38a4f10bc7
+  id: path-placeholder:0
+- enabled: true
+  name: ''
+  value: ''
+  id: fUS0SaM0cq
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto

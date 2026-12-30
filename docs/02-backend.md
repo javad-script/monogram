@@ -210,7 +210,6 @@ Better Auth manages authentication routes under `/api/auth/*`. Exact paths and r
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/conversations` | List user's conversations |
-| GET | `/api/conversations/:conversationId` | Get conversation details |
 | DELETE | `/api/conversations/:conversationId` | Hide conversation for current user |
 
 Conversations are created automatically when the first message is sent. There is no separate POST conversation endpoint.

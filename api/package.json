@@ -2,10 +2,10 @@
 	"name": "api",
 	"scripts": {
 		"dev": "bun run --hot src/index.ts",
-		"start": "bun run src/index.ts",
-		"db": "bun run drizzle-kit",
+		"start": "bun --bun run src/index.ts",
+		"db": "bun --bun run drizzle-kit",
 		"typecheck": "tsc --noEmit --skipLibCheck",
-		"test": "bun test"
+		"test": "bun bun --bun test"
 	},
 	"dependencies": {
 		"@hono/zod-validator": "^0.9.2",

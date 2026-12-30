@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_NXsd7yPbvv
+createdAt: 2026-12-29T21:55:08.265767690
+updatedAt: 2026-12-29T21:55:51.863157881
+workspaceId: wk_CpiMRztyXV
+folderId: fl_RiJPrjpVMk
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: list conversations
+sortPriority: 1000.001
+url: ${[ base ]}/api/conversations
+urlParameters: []
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0
+settingHttpVersion:
+  enabled: false
+  value: auto
